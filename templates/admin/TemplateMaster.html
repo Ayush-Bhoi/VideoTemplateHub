@@ -1,0 +1,212 @@
+{% extends 'admin/base.html' %} {% block content %}
+<div class="row">
+  <div class="col-xl-12">
+    <h6 class="text-muted">Manage Template</h6>
+    <div class="nav-align-top mb-4">
+      <ul class="nav nav-pills mb-3 nav-fill" role="tablist">
+        <li class="nav-item">
+          <button
+            type="button"
+            class="nav-link active"
+            role="tab"
+            data-bs-toggle="tab"
+            data-bs-target="#navs-pills-justified-home"
+            aria-controls="navs-pills-justified-home"
+            aria-selected="true"
+          >
+            <i class="tf-icons bx bx-list-ul"></i> Template List
+          </button>
+        </li>
+        <li class="nav-item">
+          <button
+            type="button"
+            class="nav-link"
+            role="tab"
+            data-bs-toggle="tab"
+            data-bs-target="#navs-pills-justified-profile"
+            aria-controls="navs-pills-justified-profile"
+            aria-selected="false"
+          >
+            <i class="tf-icons bx bx-plus-circle"></i> Add New Template
+          </button>
+        </li>
+      </ul>
+
+      <div class="tab-content">
+        <!-- Template List -->
+        <div
+          class="tab-pane fade show active"
+          id="navs-pills-justified-home"
+          role="tabpanel"
+        >
+          <div class="card">
+            <div class="table-responsive">
+              <table class="table table-bordered align-middle">
+                <thead class="table-light">
+                  <tr>
+                    <th>#</th>
+                    <th>Template Name</th>
+                    <th>Category</th>
+                    <th>Video</th>
+                    <th>Price</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for template in templates %}
+                  <tr>
+                    <td>{{ loop.index }}</td>
+                    <td>{{ template.2 }}</td>
+                    <td>{{ template.1 }}</td>
+                    <td>
+                      {% if template.3 %}
+                      <video width="100" height="60" controls>
+                        <source src="../../{{ template.3 }}" type="video/mp4" />
+                        Your browser does not support video.
+                      </video>
+                      {% else %}
+                      <span class="text-muted">No Video</span>
+                      {% endif %}
+                    </td>
+                    <td>₹{{ template.5 }}</td>
+                    <td>
+                      {% if template.6 == 0 %} 
+                      <span class="btn btn-success btn-sm">Active</span>
+                      {% else %}
+                      <span class="btn btn-danger btn-sm">Inactive</span>
+                      {% endif %}
+                    </td>
+                    <td>
+                      {% if template.6 %}
+                        <a href="{{url_for ('activeinactivetemplate' , id = template.0)}}" class="btn btn-sm btn-success">Unblock</a>
+                      {% else %}
+                        <a href="{{url_for ('activeinactivetemplate' , id = template.0)}}" class="btn btn-sm btn-warning">Block</a>
+                      {% endif %}
+                      <a href="{{url_for ('edittemplatepage' , id = template.0)}}" class="btn btn-sm btn-primary">Edit</a>
+                      <a
+                        href="{{url_for ('deletetemplates' , id = template.0)}}"
+                        class="btn btn-sm btn-danger"
+                        onclick="return confirm('Are you sure?')"
+                        >Delete</a
+                      >
+                    </td>
+                  </tr>
+                  {% else %}
+                  <tr>
+                    <td colspan="6" class="text-center text-muted">
+                      No templates found
+                    </td>
+                  </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Add New Template -->
+        <div
+          class="tab-pane fade"
+          id="navs-pills-justified-profile"
+          role="tabpanel"
+        >
+          <div class="card p-4">
+            <form action="{{ url_for ('addtemplate') }}" method="POST" enctype="multipart/form-data">
+              <!-- Category Dropdown -->
+              <div class="mb-3">
+                <label class="form-label">Select Category</label>
+                <select
+                  name="category_id"
+                  class="form-select select-2"
+                  required
+                >
+                  <option value="" disabled selected>Select Category</option>
+                  {% for category in categories %}
+                  <option value="{{ category.0 }}">{{ category.1 }}</option>
+                  {% endfor %}
+                </select>
+              </div>
+
+              <!-- Template Name -->
+              <div class="mb-3">
+                <label class="form-label">Template Name</label>
+                <input
+                  type="text"
+                  name="name"
+                  class="form-control"
+                  placeholder="Enter template name"
+                  required
+                />
+              </div>
+
+              <!-- Upload Video -->
+              <div class="mb-3">
+                <label class="form-label">Upload Video</label>
+                <input
+                  type="file"
+                  name="video"
+                  class="form-control"
+                  accept="video/*"
+                  required
+                />
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label">Upload File</label>
+                <input
+                  type="file"
+                  name="file"
+                  class="form-control"
+                  accept=".zip,application/zip,application/x-zip-compressed"
+                  required
+                />
+              </div>
+
+
+              <!-- Description -->
+              <div class="mb-3">
+                <label class="form-label">Description</label>
+                <textarea
+                  name="description"
+                  class="form-control"
+                  rows="3"
+                  placeholder="Enter template description"
+                ></textarea>
+              </div>
+
+              <!-- Price -->
+              <div class="mb-3">
+                <label class="form-label">Price (₹)</label>
+                <input
+                  type="number"
+                  name="price"
+                  class="form-control"
+                  placeholder="Enter price"
+                  min="0"
+                  step="0.01"
+                  required
+                  value="0"
+                />
+              </div>
+
+              <!-- Status (Active/Inactive) -->
+              <div class="mb-3">
+                <label class="form-label">Status</label>
+                <select name="status" class="form-select">
+                  <option value="0" selected>Active</option>
+                  <option value="1">Inactive</option>
+                </select>
+              </div>
+
+              <button type="submit" class="btn btn-success">
+                <i class="bx bx-save"></i> Save Template
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

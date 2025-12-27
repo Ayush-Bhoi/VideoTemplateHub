@@ -1,0 +1,46 @@
+{% extends 'user/base.html' %}
+{% block content %}
+
+<section class="mb-16 mt-8">
+  <div class="container mx-auto px-6">
+    <h2 class="text-3xl font-bold text-gray-800 mb-10 text-center">
+      🎬 Preset Templates
+    </h2>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+      {% for template in templates %}
+      <div class="preset-card bg-white rounded-2xl shadow-lg overflow-hidden transform hover:-translate-y-2 hover:shadow-2xl transition-all duration-300">
+
+        <!-- Video Wrapper -->
+        <div class="relative group h-48 w-full">
+          <video class="h-full w-full object-cover rounded-t-2xl" muted loop>
+            <source src="../../{{ template.3 }}" type="video/mp4" />
+            Your browser does not support video.
+          </video>
+          <!-- Overlay on hover -->
+          <div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition">
+            <button
+              onclick="this.closest('.preset-card').querySelector('video').play()"
+              class="bg-white text-indigo-600 font-semibold px-4 py-2 rounded-lg shadow hover:bg-indigo-100 transition">
+              ▶ Preview
+            </button>
+          </div>
+        </div>
+
+        <!-- Content -->
+        <div class="p-5 flex flex-col justify-between h-40">
+          <h3 class="text-lg font-semibold text-gray-800 truncate">
+            {{ template.2 }}
+          </h3>
+          <a href="{{url_for ('templatedetail' , id = template.0 )}}"
+            class="mt-4 bg-gradient-to-r from-indigo-500 to-purple-600 text-white px-4 py-2 rounded-xl shadow hover:opacity-90 transition">
+            Details
+        </a>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% endblock %}

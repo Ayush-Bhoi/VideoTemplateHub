@@ -1,0 +1,92 @@
+{% extends 'user/base.html' %}
+{% block content %}
+    <!-- Main Content Area -->
+		<section class="bg-gradient-to-r from-purple-400 via-pink-500 to-red-500 text-white py-12 px-8">
+			<div class="container mx-auto text-center fade-in">
+				<h1 class="text-4xl md:text-5xl font-bold mb-4">Discover the Latest & Best Templates</h1>
+				<p class="text-lg md:text-xl mb-8 max-w-2xl mx-auto">From fresh categories to top-selling presets, explore what's trending and apply them instantly to your projects.</p>
+				<a href="#latest" class="bg-white text-purple-600 px-6 py-3 rounded-full font-semibold hover:bg-gray-100 transition-colors duration-300">Explore Now</a>
+			</div>
+    	</section>
+        <!-- Latest Categories Section -->
+
+        <section id="latest" class="mb-16">
+            <h2 class="text-3xl font-bold text-gray-800 mb-8 text-center">Latest Categories</h2>
+            <div class="container mx-auto flex flex-wrap justify-center gap-6">
+				{% for category in categories %}
+              <a href="{{ url_for ('catetemplate' , id=category.0) }}">
+                <div class="latest-item bg-blue-500 text-white p-6 rounded-lg shadow-md text-center transition-all duration-300 cursor-pointer">
+                    <img src="{{ category.2 }}" alt="Iconic representation of web design tools including browser windows, code snippets, and layout grids in a vibrant blue palette, symbolizing digital creativity and modern web technologies" class="w-full h-16 object-cover rounded mb-4" onerror="this.src='https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/7ff8f77a-222e-4337-8709-4215d7b7b2d3.png'">
+                    <h3 class="text-xl font-semibold">{{ category.1 }}</h3>
+                </div>
+              </a>
+				{% endfor %}
+                <!-- See More Card for Latest Categories -->
+                <a href="{{ url_for ('category') }}" class="see-more-card w-full h-40 p-4 text-center flex flex-col justify-center items-center transition-all duration-300" title="See More Categories" style="max-width: 160px;">
+                    <div class="see-more-icon">➕</div>
+                    <div>See More Categories</div>
+                </a>
+            </div>
+        </section>
+
+        <!-- Latest Presets Section -->
+        <section class="mb-16">
+            <h2 class="text-3xl font-bold text-gray-800 mb-8 text-center">Latest Preset Templates</h2>
+            <div class="container mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+				{% for template in templates %}
+      <div class="preset-card bg-white rounded-2xl shadow-lg overflow-hidden transform hover:-translate-y-2 hover:shadow-2xl transition-all duration-300">
+
+        <!-- Video Wrapper -->
+        <div class="relative group h-48 w-full">
+          <video class="h-full w-full object-cover rounded-t-2xl" muted loop>
+            <source src="../../{{ template.3 }}" type="video/mp4" />
+            Your browser does not support video.
+          </video>
+          <!-- Overlay on hover -->
+          <div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition">
+            <button
+              onclick="this.closest('.preset-card').querySelector('video').play()"
+              class="bg-white text-indigo-600 font-semibold px-4 py-2 rounded-lg shadow hover:bg-indigo-100 transition">
+              ▶ Preview
+            </button>
+          </div>
+        </div>
+
+        <!-- Content -->
+        <div class="p-5 flex flex-col justify-between h-40">
+          <h3 class="text-lg font-semibold text-gray-800 truncate">
+            {{ template.2 }}
+          </h3>
+          <a href="{{url_for ('templatedetail' , id = template.0 )}}"
+            class="mt-4 bg-gradient-to-r from-indigo-500 to-purple-600 text-white px-4 py-2 rounded-xl shadow hover:opacity-90 transition">
+            Details
+        </a>
+        </div>
+      </div>
+      {% endfor %}
+             <!-- See More Card for Latest Presets -->
+                <a href="{{ url_for ('template') }}" class="see-more-card bg-white rounded-lg shadow-md p-4 text-center flex flex-col justify-center items-center transition-all duration-300" title="See More Latest Presets">
+                    <div class="see-more-icon">➕</div>
+                    <div>See More Latest Presets</div>
+                </a>
+    </div>
+                <!-- See More Card for Latest Presets -->
+                <!-- Add empty div for alignment if needed, but grid handles it -->
+            </div>
+        </section>
+
+        <!-- Feedback Section -->
+  <section class="mb-16 bg-gray-50 py-12">
+      <h2 class="text-3xl font-bold text-gray-800 mb-8 text-center">Latest User Feedback</h2>
+      <div class="container mx-auto grid grid-cols-1 md:grid-cols-3 gap-6">
+          {% for fb in feedback %}
+          <div class="feedback-card bg-white p-6 rounded-2xl shadow-lg hover:shadow-2xl transform hover:-translate-y-2 transition-all duration-300 text-center">              
+              <h3 class="text-xl font-semibold text-gray-800 mb-2">{{ fb.0 }}</h3>
+              <p class="text-gray-600 italic">"{{ fb.1 }}"</p>
+          </div>
+          {% endfor %}
+      </div>
+  </section>
+
+
+{% endblock %}

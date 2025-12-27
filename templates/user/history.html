@@ -1,0 +1,61 @@
+
+{% extends 'user/base.html' %}
+{% block content %}
+
+<section class="mb-16 mt-8">
+  <div class="container mx-auto px-6">
+    <h2 class="text-3xl font-bold text-gray-800 mb-10 text-center">
+      🛒 My Purchased Presets
+    </h2>
+
+    {% if purchases %}
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+      {% for purchase in purchases %}
+      <div class="preset-card bg-white rounded-2xl shadow-lg overflow-hidden transform hover:-translate-y-2 hover:shadow-2xl transition-all duration-300">
+
+        <!-- Video Preview -->
+        <div class="relative group h-48 w-full">
+          <video class="h-full w-full object-cover rounded-t-2xl" muted loop>
+            <source src="../../{{ purchase.3 }}" type="video/mp4" />
+            Your browser does not support video.
+          </video>
+          <div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition">
+            <button
+              onclick="this.closest('.preset-card').querySelector('video').play()"
+              class="bg-white text-indigo-600 font-semibold px-4 py-2 rounded-lg shadow hover:bg-indigo-100 transition">
+              ▶ Preview
+            </button>
+          </div>
+        </div>
+
+        <!-- Content -->
+        <div class="p-5 flex flex-col justify-between h-44">
+          <div>
+            <h3 class="text-lg font-semibold text-gray-800 truncate">
+              {{ purchase.2}}
+            </h3>
+            <p class="text-sm text-gray-500 mt-1">
+              Purchased on: {{ purchase.4 }}
+            </p>
+            <p class="text-base font-bold text-indigo-600 mt-2">
+              ₹{{ purchase.5 }}
+            </p>
+          </div>
+          
+          <a href="{{ purchase.6 }}"
+            class="mt-4 bg-gradient-to-r from-green-500 to-emerald-600 text-white px-4 py-2 rounded-xl shadow hover:opacity-90 transition text-center" download>
+            ⬇ Download
+          </a>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p class="text-center text-gray-600 mt-10">
+      You haven’t purchased any presets yet.
+    </p>
+    {% endif %}
+  </div>
+</section>
+
+{% endblock %}

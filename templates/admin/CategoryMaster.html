@@ -1,0 +1,96 @@
+{% extends 'admin/base.html' %}
+{% block content %}
+<div class="row">
+  <div class="col-xl-12">
+    <h6 class="text-muted">Manage Categories</h6>
+    <div class="nav-align-top mb-4">
+      <ul class="nav nav-pills mb-3 nav-fill" role="tablist">
+        <li class="nav-item">
+          <button
+            type="button"
+            class="nav-link active"
+            role="tab"
+            data-bs-toggle="tab"
+            data-bs-target="#navs-pills-justified-home"
+            aria-controls="navs-pills-justified-home"
+            aria-selected="true">
+            <i class="tf-icons bx bx-list-ul"></i> Category List
+          </button>
+        </li>
+        <li class="nav-item">
+          <button
+            type="button"
+            class="nav-link"
+            role="tab"
+            data-bs-toggle="tab"
+            data-bs-target="#navs-pills-justified-profile"
+            aria-controls="navs-pills-justified-profile"
+            aria-selected="false">
+            <i class="tf-icons bx bx-plus-circle"></i> Add New Category
+          </button>
+        </li>
+      </ul>
+
+      <div class="tab-content">
+        <!-- Category List -->
+        <div class="tab-pane fade show active" id="navs-pills-justified-home" role="tabpanel">
+          <div class="card">
+            <div class="table-responsive">
+              <table class="table table-bordered align-middle">
+                <thead class="table-light">
+                  <tr>
+                    <th>#</th>
+                    <th>Name</th>
+                    <th>Image</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for category in categories %}
+                  <tr>
+                    <td>{{ loop.index }}</td>
+                    <td>{{ category.1 }}</td>
+                    <td>
+                     
+                        <img src="{{ category.2 }}" alt="Category Image" width="60" height="60" class="rounded">
+                    </td>
+                    <td>
+                      <a href="{{ url_for ('editcategorypage' , id = category.0)}}" class="btn btn-sm btn-primary">Edit</a>
+                      <a href="{{ url_for ('deletecategory' , id = category.0)}}" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure?')">Delete</a>
+                    </td>
+                  </tr>
+                  {% else %}
+                  <tr>
+                    <td colspan="4" class="text-center text-muted">No categories found</td>
+                  </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Add New Category -->
+        <div class="tab-pane fade" id="navs-pills-justified-profile" role="tabpanel">
+          <div class="card p-4">
+            <form action="{{ url_for ('addcategory')}}" method="POST" enctype="multipart/form-data">
+              <div class="mb-3">
+                <label class="form-label">Category Name</label>
+                <input type="text" name="name" class="form-control" placeholder="Enter category name" required>
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Category Image</label>
+                <input type="file" name="image" class="form-control" accept="image/*" required>
+              </div>
+              <button type="submit" class="btn btn-success">
+                <i class="bx bx-save"></i> Save Category
+              </button>
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,50 @@
+{% extends 'admin/base.html' %}
+{% block content %}
+<div class="row">
+  <div class="col-xl-12">
+    <h6 class="text-muted">Manage Categories</h6>
+    <div class="nav-align-top mb-4">
+      <ul class="nav nav-pills mb-3 nav-fill" role="tablist">
+        <li class="nav-item">
+          <button
+            type="button"
+            class="nav-link active"
+            role="tab"
+            data-bs-toggle="tab"
+            data-bs-target="#navs-pills-justified-profile"
+            aria-controls="navs-pills-justified-profile"
+            aria-selected="false">
+            <i class="tf-icons bx bx-plus-circle"></i> Edit Category
+          </button>
+        </li>
+      </ul>
+
+      <div class="tab-content">    
+
+        <!-- Edit Category -->
+        <div class="tab-pane fade show active" id="navs-pills-justified-profile" role="tabpanel">
+          <div class="card p-4">
+            <form action="{{ url_for ('editcategory')}}" method="POST" enctype="multipart/form-data">
+              <div class="mb-3">
+                <input type="hidden" name="id" class="form-control" value="{{category.0}}" placeholder="Enter category name" required>
+
+                <label class="form-label">Category Name</label>
+                <input type="text" name="name" class="form-control" value="{{category.1}}" placeholder="Enter category name" required>
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Category Image</label>
+                <input type="file" name="image" class="form-control" accept="image/*">
+                <img src="../../{{category.2}}" alt="" width="60" height="60" class="rounded">
+              </div>
+              <button type="submit" class="btn btn-success">
+                <i class="bx bx-save"></i> Update Category
+              </button>
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

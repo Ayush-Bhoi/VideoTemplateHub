@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ title }}</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-in { animation: fadeIn 0.6s ease-out; }
+    .navbar-bg {
+      background: linear-gradient(90deg, #4f46e5 0%, #7c3aed 100%);
+    }
+  </style>
+</head>
+<body class="bg-gray-100 font-sans">
+
+  <!-- Top Navbar -->
+  <header class="navbar-bg text-white shadow-lg relative">
+    <nav class="container mx-auto px-6 py-4 flex items-center justify-between">
+      <!-- Logo -->
+      <div class="flex items-center space-x-4">
+        <h1 class="text-xl font-bold">TempFlow</h1>
+      </div>
+
+      <!-- Desktop Menu -->
+      <div class="hidden md:flex space-x-6 items-center">
+        <a href="{{ url_for ('index') }}" class="hover:text-gray-300">Home</a>
+        <a href="{{ url_for ('template') }}" class="hover:text-gray-300">Templates</a>
+        <a href="{{ url_for ('category') }}" class="hover:text-gray-300">Category</a>
+        {% if session['user_id'] %}
+        <a href="{{ url_for ('history') }}" class="hover:text-gray-300">Purchase History</a>
+        <a href="{{ url_for ('feedback') }}" class="hover:text-gray-300">Feedback</a>
+        <a href="{{ url_for ('logout') }}" class="hover:text-gray-300">Logout</a>
+        {% else %}
+        <a href="{{ url_for ('login') }}" class="hover:text-gray-300">Login</a>
+        {% endif %}
+      </div>
+
+      <!-- Mobile Hamburger -->
+      <button id="menu-btn" class="md:hidden focus:outline-none">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" 
+             viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+      </button>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden px-6 pb-4">
+      <a href="{{ url_for ('index') }}" class="block py-2 hover:text-gray-300">Home</a>
+      <a href="{{ url_for ('template') }}" class="block py-2 hover:text-gray-300">Templates</a>
+      <a href="{{ url_for ('category') }}" class="block py-2 hover:text-gray-300">Category</a>
+      {% if session['user_id'] %}
+      <a href="{{ url_for ('history') }}" class="block py-2 hover:text-gray-300">Purchase History</a>
+      <a href="{{ url_for ('feedback') }}" class="block py-2 hover:text-gray-300">Feedback</a>
+      <a href="{{ url_for ('logout') }}" class="block py-2 hover:text-gray-300">Logout</a>
+      {% else %}
+      <a href="{{ url_for ('login') }}" class="block py-2 hover:text-gray-300">Login</a>
+      {% endif %}
+    </div>
+  </header>
+
+  <!-- Content -->
+  <main class="min-h-screen fade-in">
+    {% block content %}
+    {% endblock %}
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-gray-800 text-white py-8">
+    <div class="container mx-auto px-6">
+      <div class="flex flex-wrap justify-between items-center">
+        <div class="mb-4 md:mb-0">
+          <h3 class="text-lg font-semibold">TempFlow</h3>
+          <p class="text-gray-400">Empowering creativity with the best templates.</p>
+        </div>
+        <div class="flex space-x-6">
+          <a href="#" class="text-gray-400 hover:text-white">Privacy Policy</a>
+          <a href="#" class="text-gray-400 hover:text-white">Terms of Service</a>
+          <a href="#" class="text-gray-400 hover:text-white">Contact Us</a>
+        </div>
+      </div>
+      <div class="border-t border-gray-700 mt-8 pt-8 text-center">
+        <p class="text-gray-400">&copy; 2025 TempFlow. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JS for Mobile Toggle -->
+  <script>
+    const btn = document.getElementById('menu-btn');
+    const menu = document.getElementById('mobile-menu');
+
+    btn.addEventListener('click', () => {
+      menu.classList.toggle('hidden');
+    });
+  </script>
+</body>
+</html>

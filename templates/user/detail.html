@@ -1,0 +1,124 @@
+{% extends 'user/base.html' %}
+{% block content %}
+
+<section class="container mx-auto px-6 mt-10 mb-16">
+  <div class="bg-white rounded-2xl shadow-xl p-8 grid grid-cols-1 lg:grid-cols-2 gap-10">
+
+    <!-- Video Preview -->
+    <div class="relative">
+      <video class="w-full h-80 rounded-xl shadow-lg"
+       controls 
+       controlsList="nodownload" 
+       disablePictureInPicture 
+       oncontextmenu="return false;">
+        <source src="../../{{ template.3 }}" type="video/mp4" />
+        Your browser does not support video.
+        </video>
+
+    </div>
+
+    <!-- Template Details -->
+    <div class="flex flex-col justify-between">
+      <div>
+        <h1 class="text-3xl font-bold text-gray-800 mb-4">
+          {{ template.2 }}
+        </h1>
+        <p class="text-gray-600 leading-relaxed mb-6">
+          {{ template.4 }}
+        </p>
+
+        {% if template.5 > 0 %}
+          <p class="text-xl font-semibold text-indigo-600 mb-6">
+            💰 Price: ₹{{ template.5 }}
+          </p>
+        {% else %}
+          <p class="text-xl font-semibold text-green-600 mb-6">
+            ✅ Free Template
+          </p>
+        {% endif %}
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="flex space-x-4">
+        {% if session['user_id'] %}
+            {% if purchased %}
+                <div class="bg-green-100 text-green-700 px-6 py-3 rounded-xl font-medium shadow">
+                    ✅ You already purchased this template.<br>
+                    <a href="{{ url_for('history') }}" class="text-indigo-600 underline">
+                        View in Purchase History
+                    </a>
+                </div>
+            {% else %}
+                {% if template.5 > 0 %}
+                    <!-- Paid Template -->
+                    <button id="rzp-button"
+                        class="bg-indigo-600 text-white px-6 py-3 rounded-xl font-medium shadow hover:bg-indigo-700 transition">
+                        🛒 Buy Now
+                    </button>
+                    <a id="download-link" href="../../{{ template.6 }}" download
+                        class="hidden bg-green-500 text-white px-6 py-3 rounded-xl font-medium shadow hover:bg-green-600 transition">
+                        ⬇ Download
+                    </a>
+                {% else %}
+                    <!-- Free Template -->
+                    <a href="../../{{ template.6 }}" download
+                        class="bg-green-500 text-white px-6 py-3 rounded-xl font-medium shadow hover:bg-green-600 transition">
+                        ⬇ Free Download
+                    </a>
+                {% endif %}
+            {% endif %}
+        {% else %}
+            <a href="{{ url_for ('login') }}"
+                class="bg-green-500 text-white px-6 py-3 rounded-xl font-medium shadow hover:bg-green-600 transition">
+                Login
+            </a>
+        {% endif %}
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+{% if template.5 > 0 %}
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>
+var options = {
+    "key": "rzp_test_REeGwKEHVgOK66",  // pass from Flask
+    "amount": "{{ template.5 * 100 }}", 
+    "currency": "INR",
+    "name": "PixLier",
+    "description": "{{ template.2 }}",
+    "contact" : "{{session['ucontect']}}",
+    "handler": function (response){
+        fetch("/payment/save", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                template_id: "{{ template.0 }}",
+                payment_id: response.razorpay_payment_id,
+                amount: "{{ template.5 * 100 }}",
+            })
+        }).then(res => res.json())
+          .then(data => {
+              if(data.status === "ok"){
+                  document.getElementById("rzp-button").style.display = "none";
+                  document.getElementById("download-link").classList.remove("hidden");
+                  alert("Payment Successful! Now you can download.");
+              }
+          });
+    }
+,
+    "theme": {
+        "color": "#4f46e5"
+    }
+};
+var rzp1 = new Razorpay(options);
+document.getElementById('rzp-button').onclick = function(e){
+    rzp1.open();
+    e.preventDefault();
+}
+</script>
+{% endif %}
+
+{% endblock %}

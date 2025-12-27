@@ -1,0 +1,40 @@
+{% extends 'user/base.html' %}
+{% block content %}
+
+<!-- Latest Presets Section -->
+<section class="mb-16 mt-8">
+  <div class="container mx-auto px-6">
+    <h2 class="text-3xl font-bold text-gray-800 mb-10 text-center">
+      ✨ Category Of Templates
+    </h2>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+      {% for category in categories %}
+      <div class="preset-card bg-white rounded-2xl shadow-lg overflow-hidden transform hover:-translate-y-2 hover:shadow-2xl transition-all duration-300">
+        
+        <!-- Image -->
+        <div class="relative h-48 w-full">
+          <img src="../../{{ category.2 }}" alt="{{ category.1 }}" class="h-full w-full object-cover">
+          
+        </div>
+
+        <!-- Content -->
+        <div class="p-5 flex flex-col justify-between h-40">
+          <h3 class="text-lg font-semibold text-gray-800 truncate">
+            {{ category.1 }}
+          </h3>
+          <a href="{{ url_for ('catetemplate' , id = category.0 )}}"
+            class="mt-4 inline-block bg-gradient-to-r from-indigo-500 to-purple-600 text-white px-4 py-2 rounded-xl shadow hover:opacity-90 transition">
+            Show Template
+          </a>
+        </div>
+      </div>
+      {% endfor %}
+
+      <!-- See More Card -->
+    
+    </div>
+  </div>
+</section>
+
+{% endblock %}
